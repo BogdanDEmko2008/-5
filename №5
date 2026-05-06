@@ -1,0 +1,22 @@
+import requests
+
+url = "https://api.frankfurter.app/latest?from=USD"
+
+print(f"Відправка запиту до: {url}")
+response = requests.get(url)
+
+if response.status_code == 200:
+    data = response.json()
+
+    rates = data.get('rates', {})
+    print(f"Статус-код: {response.status_code} (Успіх!)")
+    print(f"Доступні курси: {rates}")
+
+    uah_rate = rates.get('UAH')
+    if uah_rate:
+        result = 100 * uah_rate
+        print(f"Результат: 100 USD = {result} UAH")
+    else:
+        print("Курс до гривні (UAH) недоступний.")
+else:
+    print(f"Помилка! Статус-код: {response.status_code}")
